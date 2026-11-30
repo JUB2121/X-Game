@@ -34,9 +34,6 @@ win2_rect = win2_text.get_rect(center=(400,300))
 
 class Projectiles():
     def __init__(self):
-        self.reset()
-    
-    def reset(self):
         self.start = [
             ((400, 300), (5,-5)),
             ((100, 100), (4,3)),
@@ -75,7 +72,7 @@ def main():
     state = "menu"
     running = True
     x_rect = rand_x()
-    Projectiles = Projectiles()
+    projectiles = Projectiles()
     
     while running:
         for event in pygame.event.get():
@@ -93,41 +90,42 @@ def main():
                               state = "Level 1 Complete!"
                     elif state == "Level 1 Complete!":
                          x_rect = rand_x()
-                         Projectiles.reset()
-                         state == "Level 2"
+                         projectiles.reset()
+                         state = "Level 2"
                     elif state == "Level 2":
                         if x_rect.collidepoint(event.pos):
                             state = "Level 2 Complete!"
                     elif state == "Level 2 Complete!":
                         state = "menu"
     
-    mouse_position = pygame.mouse.get_pos()
+        mouse_position = pygame.mouse.get_pos()
 
-    if state == "Level 2":
-        Projectiles.update(mouse_position)
-    screen.fill((30, 30, 30))
-    
-    
-    if state == "menu":
-        screen.blit(title_text, title_rect)
-        screen.blit(play_text, play_rect)
-        screen.blit(close_text, close_rect)
-    elif state == "Level 1":
-            screen.blit(x_text, x_rect)
-    elif state == "Level 1 Complete!":
-            screen.blit(win1_text, win1_rect)
-    elif state == "Level 2":
-        screen.blit(x_text, x_rect)
-        Projectiles.draw()
-    elif state == "Level 2 Complete!":
-        screen.blit(win2_text, win2_rect)
-             
-    pygame.draw.circle(screen, 'red', mouse_position, 10)
+        if state == "Level 2":
+            projectiles.update(mouse_position)
         
-    pygame.display.flip()
-    clock.tick(60)
+        screen.fill((30, 30, 30))
 
-pygame.quit()
+        if state == "menu":
+            screen.blit(title_text, title_rect)
+            screen.blit(play_text, play_rect)
+            screen.blit(close_text, close_rect)
+        elif state == "Level 1":
+            screen.blit(x_text, x_rect)
+        elif state == "Level 1 Complete!":
+            screen.blit(win1_text, win1_rect)
+        elif state == "Level 2":
+            screen.blit(x_text, x_rect)
+            projectiles.draw()
+        elif state == "Level 2 Complete!":
+            screen.blit(win2_text, win2_rect)
+
+        pygame.draw.circle(screen, 'red', mouse_position, 10)
+
+        pygame.display.flip()
+        clock.tick(60)
+    
+    
+    pygame.quit()
 
 
 if __name__ == "__main__":
