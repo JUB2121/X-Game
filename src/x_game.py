@@ -32,6 +32,25 @@ win2_text = font.render(
      "Level 2 is complete!", True, (255, 255,255))
 win2_text = win2_text.get_rect(center=(400,300))
 
+class Projectiles():
+    def __init__(self):
+        self.reset()
+    
+    def reset(self):
+        self.start = [
+            ((400, 300), (5,-5)),
+            ((100, 100), (4,3)),
+            ((700, 150), (-3,4)),
+            ((400,500), (5,-3)),
+        ]
+        self.reset
+    def reset(self):
+        self.items = [
+            [pygame.math.Vector2(pos), pygame.math.Vector2(vel)]
+            for pos, vel in self.start
+        ]
+
+
 def rand_x():
     rect = x_text.get_rect()
     rect.center = (random.randint(80, 720), random.randint(80, 520))
