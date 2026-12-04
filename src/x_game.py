@@ -31,6 +31,10 @@ win1_rect = win1_text.get_rect(center=(400, 300))
 win2_text = font.render(
      "Level 2 is complete!", True, (255, 255,255))
 win2_rect = win2_text.get_rect(center=(400,300))
+win3_text = font.render(
+    "Congrats! Click to return to menu!", True, (255, 255, 255)
+)
+win3_rect = win3_text.get_rect(center=(400,300))
 
 class Projectiles():
     def __init__(self):
