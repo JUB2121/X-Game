@@ -36,15 +36,26 @@ win3_text = font.render(
 )
 win3_rect = win3_text.get_rect(center=(400,300))
 
-class Projectiles():
-    def __init__(self):
-        self.start = [
+class Projectiles:
+    def __init__(self,level):
+        starts = {
+        2: [
             ((400, 300), (5,-5)),
             ((100, 100), (4,3)),
             ((700, 150), (-3,4)),
-            ((400,500), (5,-3)),
-        ]
-        self.reset()
+            ((400, 500), (5,-3)),
+
+        ],
+        3: [
+            ((100, 500), (5,-4)),
+            ((700, 100), (-4,5)),
+            ((150, 300), (6,3)),
+            ((200, 150), (-3,-6)),
+            ((600, 450), (4, 4)),
+          ],
+        }
+        self.start = starts[level]
+        self.reset
 
     def reset(self):
         self.items = [
@@ -66,6 +77,10 @@ class Projectiles():
     def draw(self):
         for pos, _ in self.items:
             pygame.draw.circle(screen, (80, 160, 255), pos, radius)
+
+
+class Moving_X:
+    
 
 def rand_x():
     rect = x_text.get_rect()
