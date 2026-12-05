@@ -80,7 +80,29 @@ class Projectiles:
 
 
 class Moving_X:
+    def __init__(self):
+        self.start.pos = (400, 300)
+        self.start_vel = (3, 2)
+        self.reset()
     
+    def reset(self):
+        self.pos = pygame.math.Vector2(self.start_pos)
+        self.vel = pygame.math.Vector2(self.start_vel)
+        self.rect = x_text.get_rect(center=self.start_pos)
+
+    def update(self):
+        self.pos += self.vel
+        half_w = self.rect.width / 2
+        half_h = self.rect.height / 2
+        if self.pos.x - half_w <= 0 or self.pos.x + half_w >= width:
+            self.vel.x *= -1
+        if self.pos.y - half_h <= 0 or self.pos.y + half_h >= height:
+            self.vel.y *= -1
+        self.rect.center = self.pos
+
+    def draw(self):
+        screen.blit(x_text, self.rect)
+
 
 def rand_x():
     rect = x_text.get_rect()
