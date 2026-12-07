@@ -133,13 +133,12 @@ def main():
                               x_rect = rand_x()
                               state = "Level 1"
                          elif close_rect.collidepoint(event.pos):
-                            play_music_fadein("tvturnoff-deltarune.mp3")
+                            play_music_fadein("tvturnoff-deltarune.mp3", 3000)
                             running = False
                     elif state == "Level 1":
                         if x_rect.collidepoint(event.pos):
-                              play_music_fadein(
-                                  "deltarune-rude-buster-by-toby-fox.mp3", 3000
-                              )
+                              play_music_fadein("crowd-cheer-deltarune.mp3",
+                                                3000)
                               state = "Level 1 Complete!"
                     elif state == "Level 1 Complete!":
                          x_rect = rand_x()
