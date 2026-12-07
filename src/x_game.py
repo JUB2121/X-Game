@@ -169,9 +169,15 @@ def main():
             screen.blit(win1_text, win1_rect)
         elif state == "Level 2":
             screen.blit(x_text, x_rect)
-            projectiles.draw()
+            level2_projectiles.draw()
         elif state == "Level 2 Complete!":
             screen.blit(win2_text, win2_rect)
+        elif state == "Level 3":
+            moving_x.draw()
+            level3_projectiles.draw()
+        elif state == "Level 3 Complete!":
+            screen.blit(win3_text, win3_rect)
+
 
         pygame.draw.circle(screen, 'red', mouse_position, 10)
 
