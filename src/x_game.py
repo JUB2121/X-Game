@@ -126,6 +126,7 @@ def main():
             if event.type == pygame.QUIT:
                 running = False
             if event.type == pygame.MOUSEBUTTONDOWN:
+                    play_music_fadein("its-showtime-undertale.mp3", 3000)
                     if state == "menu":
                          if play_rect.collidepoint(event.pos):
                               x_rect = rand_x()
