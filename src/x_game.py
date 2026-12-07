@@ -109,6 +109,10 @@ def rand_x():
     rect.center = (random.randint(80, 720), random.randint(80, 520))
     return rect
 
+def play_music_fadein(path, fade_time_ms):
+    pygame.mixer.music.load(path)
+    pygame.mixer.music.play(fade_ms = fade_time_ms)
+
 def main():
     state = "menu"
     running = True
@@ -146,7 +150,7 @@ def main():
                         if moving_x.rect.collidepoint(event.pos):
                             state = "Level 3 Complete!"
                     elif state == "Level 3 Complete!":
-                        state = "Menu"
+                        state = "menu"
         
         mouse_position = pygame.mouse.get_pos()
 
