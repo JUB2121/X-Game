@@ -113,7 +113,9 @@ def main():
     state = "menu"
     running = True
     x_rect = rand_x()
-    projectiles = Projectiles()
+    level2_projectiles = Projectiles(2)
+    level3_projectiles = Projectiles(3)
+    moving_x = Moving_X()
     
     while running:
         for event in pygame.event.get():
@@ -131,18 +133,29 @@ def main():
                               state = "Level 1 Complete!"
                     elif state == "Level 1 Complete!":
                          x_rect = rand_x()
-                         projectiles.reset()
+                         level2_projectiles.reset()
                          state = "Level 2"
                     elif state == "Level 2":
                         if x_rect.collidepoint(event.pos):
                             state = "Level 2 Complete!"
                     elif state == "Level 2 Complete!":
-                        state = "menu"
-    
+                        moving_x.reset()
+                        level3_projectiles.reset()
+                        state = "Level 3"
+                    elif state == "Level 3":
+                        if moving_x.rect.collidepoint(event.pos):
+                            state = "Level 3 Complete!"
+                    elif state == "Level 3 Complete!":
+                        state = "Menu"
+        
         mouse_position = pygame.mouse.get_pos()
 
         if state == "Level 2":
-            projectiles.update(mouse_position)
+            level2_projectiles.update(mouse_position)
+        elif state == "Level 3":
+            moving_x.update()
+            if level3_projectiles.update(mouse_position):
+                moving_x.reset()
         
         screen.fill((30, 30, 30))
 
