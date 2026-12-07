@@ -81,7 +81,7 @@ class Projectiles:
 
 class Moving_X:
     def __init__(self):
-        self.start.pos = (400, 300)
+        self.start_pos = (400, 300)
         self.start_vel = (3, 2)
         self.reset()
     
