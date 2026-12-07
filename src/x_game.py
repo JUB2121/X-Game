@@ -26,10 +26,10 @@ close_rect = close_text.get_rect(center = (400, 350))
 
 x_text = x_font.render("X", True, (255, 255, 255))
 win1_text = font.render(
-     "Level 1 is complete! Click for Level 2", True, (255, 255, 255))
+     "Level 1 is complete! Click for Level 2!", True, (255, 255, 255))
 win1_rect = win1_text.get_rect(center=(400, 300))
 win2_text = font.render(
-     "Level 2 is complete!", True, (255, 255,255))
+     "Level 2 is complete! Click for Level 3!", True, (255, 255,255))
 win2_rect = win2_text.get_rect(center=(400,300))
 win3_text = font.render(
     "Congrats! Click to return to menu!", True, (255, 255, 255)
@@ -120,21 +120,26 @@ def main():
     level2_projectiles = Projectiles(2)
     level3_projectiles = Projectiles(3)
     moving_x = Moving_X()
+    play_music_fadein("its-showtime-undertale.mp3", 3000)
     
     while running:
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 running = False
             if event.type == pygame.MOUSEBUTTONDOWN:
-                    play_music_fadein("its-showtime-undertale.mp3", 3000)
                     if state == "menu":
                          if play_rect.collidepoint(event.pos):
+                              play_music_fadein("deltarune-shatter.mp3", 3000)
                               x_rect = rand_x()
                               state = "Level 1"
                          elif close_rect.collidepoint(event.pos):
+                            play_music_fadein("tvturnoff-deltarune.mp3")
                             running = False
                     elif state == "Level 1":
                         if x_rect.collidepoint(event.pos):
+                              play_music_fadein(
+                                  "deltarune-rude-buster-by-toby-fox.mp3", 3000
+                              )
                               state = "Level 1 Complete!"
                     elif state == "Level 1 Complete!":
                          x_rect = rand_x()
