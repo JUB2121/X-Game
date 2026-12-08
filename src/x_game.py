@@ -111,7 +111,7 @@ def rand_x():
 
 def play_music_fadein(path, fade_time_ms):
     pygame.mixer.music.load(path)
-    pygame.mixer.music.play(fade_ms = fade_time_ms)
+    pygame.mixer.music.play(-1, fade_ms = fade_time_ms)
 
 def main():
     state = "menu"
@@ -129,7 +129,9 @@ def main():
             if event.type == pygame.MOUSEBUTTONDOWN:
                     if state == "menu":
                          if play_rect.collidepoint(event.pos):
-                              play_music_fadein("deltarune-shatter.mp3", 3000)
+                              play_music_fadein(
+                                  "deltarune-rude-buster-by-toby-fox.mp3", 
+                                  3000)
                               x_rect = rand_x()
                               state = "Level 1"
                          elif close_rect.collidepoint(event.pos):
@@ -146,6 +148,8 @@ def main():
                          state = "Level 2"
                     elif state == "Level 2":
                         if x_rect.collidepoint(event.pos):
+                            play_music_fadein("crowd-cheer-deltarune.mp3",
+                                              3000)
                             state = "Level 2 Complete!"
                     elif state == "Level 2 Complete!":
                         moving_x.reset()
@@ -153,8 +157,11 @@ def main():
                         state = "Level 3"
                     elif state == "Level 3":
                         if moving_x.rect.collidepoint(event.pos):
+                            play_music_fadein("crowd-cheer-deltarune.mp3", 
+                                              3000)
                             state = "Level 3 Complete!"
                     elif state == "Level 3 Complete!":
+                        play_music_fadein("its-showtime-undertale.mp3", 3000)
                         state = "menu"
         
         mouse_position = pygame.mouse.get_pos()
